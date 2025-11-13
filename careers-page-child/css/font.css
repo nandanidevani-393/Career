@@ -1,0 +1,147 @@
+/**
+ * Custom Font Faces - Denton Test
+ *
+ * This stylesheet registers the "Denton Test" font family
+ * with multiple weights and styles for use across the Careers Page.
+ *
+ * Included font weights & styles:
+ * - Thin (100), Thin Italic (100 italic)
+ * - Light (300), Light Italic (300 italic)
+ * - Regular (400 normal & italic)
+ * - Medium (500 normal & italic)
+ * - Bold (700 normal & italic)
+ * - ExtraBold (800 normal & italic)
+ * - Black (900 normal & italic)
+ *
+ * Each font is provided in WOFF2 (preferred) and WOFF formats,
+ * with "font-display: swap" enabled for better performance.
+ *
+ * @package careers_page
+ * @version 1.0.0
+ */
+
+@font-face {
+    font-family: 'Denton Test';
+    src: url('/wp-content/themes/careers-page-child/fonts/denton-thin.woff2') format('woff2'),
+         url('/wp-content/themes/careers-page-child/fonts/denton-thin.woff') format('woff');
+    font-weight: 100;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Denton Test';
+    src: url('/wp-content/themes/careers-page-child/fonts/denton-thinitalic.woff2') format('woff2'),
+         url('/wp-content/themes/careers-page-child/fonts/denton-thinitalic.woff') format('woff');
+    font-weight: 100;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Denton Test';
+    src: url('/wp-content/themes/careers-page-child/fonts/denton-light.woff2') format('woff2'),
+         url('/wp-content/themes/careers-page-child/fonts/denton-light.woff') format('woff');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Denton Test';
+    src: url('/wp-content/themes/careers-page-child/fonts/denton-lightitalic.woff2') format('woff2'),
+         url('/wp-content/themes/careers-page-child/fonts/denton-lightitalic.woff') format('woff');
+    font-weight: 300;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Denton Test';
+    src: url('/wp-content/themes/careers-page-child/fonts/denton-regular.woff2') format('woff2'),
+         url('/wp-content/themes/careers-page-child/fonts/denton-regular.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Denton Test';
+    src: url('/wp-content/themes/careers-page-child/fonts/denton-regularitalic.woff2') format('woff2'),
+         url('/wp-content/themes/careers-page-child/fonts/denton-regularitalic.woff') format('woff');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Denton Test';
+    src: url('/wp-content/themes/careers-page-child/fonts/denton-medium.woff2') format('woff2'),
+         url('/wp-content/themes/careers-page-child/fonts/denton-medium.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Denton Test';
+    src: url('/wp-content/themes/careers-page-child/fonts/denton-mediumitalic.woff2') format('woff2'),
+         url('/wp-content/themes/careers-page-child/fonts/denton-mediumitalic.woff') format('woff');
+    font-weight: 500;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Denton Test';
+    src: url('/wp-content/themes/careers-page-child/fonts/denton-bold.woff2') format('woff2'),
+         url('/wp-content/themes/careers-page-child/fonts/denton-bold.woff') format('woff');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Denton Test';
+    src: url('/wp-content/themes/careers-page-child/fonts/denton-bolditalic.woff2') format('woff2'),
+         url('/wp-content/themes/careers-page-child/fonts/denton-bolditalic.woff') format('woff');
+    font-weight: 700;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Denton Test';
+    src: url('/wp-content/themes/careers-page-child/fonts/denton-extrabold.woff2') format('woff2'),
+         url('/wp-content/themes/careers-page-child/fonts/denton-extrabold.woff') format('woff');
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Denton Test';
+    src: url('/wp-content/themes/careers-page-child/fonts/denton-extrabolditalic.woff2') format('woff2'),
+         url('/wp-content/themes/careers-page-child/fonts/denton-extrabolditalic.woff') format('woff');
+    font-weight: 800;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Denton Test';
+    src: url('/wp-content/themes/careers-page-child/fonts/denton-black.woff2') format('woff2'),
+         url('/wp-content/themes/careers-page-child/fonts/denton-black.woff') format('woff');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Denton Test';
+    src: url('/wp-content/themes/careers-page-child/fonts/denton-blackitalic.woff2') format('woff2'),
+         url('/wp-content/themes/careers-page-child/fonts/denton-blackitalic.woff') format('woff');
+    font-weight: 900;
+    font-style: italic;
+    font-display: swap;
+}

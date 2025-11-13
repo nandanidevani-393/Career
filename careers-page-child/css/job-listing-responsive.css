@@ -1,0 +1,496 @@
+/**
+ * Job Listing Responsive Design Stylesheet
+ *
+ * This stylesheet defines the responsive design for the job listing page.
+ * It follows a mobile-first approach with incremental enhancements 
+ * at defined breakpoints.
+ *
+ * Key features:
+ * - Responsive filters sidebar and job listings container
+ * - Breakpoints: 320px, 425px, 576px, 640px, 768px, 1024px, 1280px, 1536px, 1920px
+ * - Sticky filters on desktop, accordion behavior on mobile
+ * - Custom scrollbar styling for filter sidebar
+ * - Styled search input, checkboxes, and reset button
+ * - Job card hover effects and responsive spacing
+ * - Dark theme with red (#dc2626) as the accent color
+ *
+ * @package careers_page
+ * @version 1.0.0
+ */
+
+
+/* Job Listing Responsive Design */
+
+/* Base styles for mobile first approach */
+.job-filters-container {
+  /* max-width: 320px; */
+  width: 100%;
+  margin: 0 auto;
+  position: sticky;
+  top: 120px;
+  align-self: start;
+}
+
+.job-listings-container {
+  width: 100%;
+}
+
+/* 320px breakpoint */
+@media (min-width: 320px) {
+  .job-filters-container {
+    /* max-width: 320px; */
+    width: 100%;
+  }
+
+  .job-filters-form {
+    padding: 1rem;
+    font-size: 0.75rem;
+  }
+
+  .job-card {
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .job-tags {
+    font-size: 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .job-illustration {
+    max-width: 120px;
+    height: 80px;
+  }
+}
+
+/* 425px breakpoint */
+@media (min-width: 425px) {
+  .job-filters-container {
+    /* max-width: 425px; */
+    width: 100%;
+  }
+
+  .job-filters-form {
+    padding: 1.25rem;
+    font-size: 0.875rem;
+  }
+
+  .job-card {
+    padding: 1.5rem;
+    gap: 1.5rem;
+  }
+
+  .job-tags {
+    font-size: 0.875rem;
+    gap: 0.75rem;
+  }
+
+  .job-illustration {
+    max-width: 140px;
+    height: 100px;
+  }
+}
+
+/* 576px breakpoint */
+@media (min-width: 576px) {
+  .job-filters-container {
+    /* max-width: 576px; */
+    width: 100%;
+  }
+
+  .job-filters-form {
+    padding: 1.5rem;
+    font-size: 1rem;
+  }
+
+  .job-card {
+    padding: 2rem;
+    gap: 2rem;
+  }
+
+  .job-tags {
+    font-size: 1rem;
+    gap: 1rem;
+  }
+
+  .job-illustration {
+    max-width: 160px;
+    height: 120px;
+  }
+}
+
+/* 640px breakpoint */
+@media (min-width: 640px) {
+  .job-filters-container {
+    /* max-width: 640px; */
+    width: 100%;
+  }
+
+  .job-filters-form {
+    padding: 1.5rem;
+  }
+
+  .job-card {
+    padding: 2rem;
+  }
+
+  .job-illustration {
+    max-width: 160px;
+  }
+}
+
+/* 768px breakpoint */
+@media (min-width: 768px) {
+  .job-filters-container {
+    /* max-width: 960px; */
+    width: 100%;
+  }
+
+  .job-filters-form {
+    padding: 1.5rem;
+  }
+
+  .job-card {
+    padding: 2rem;
+  }
+
+  .job-illustration {
+    max-width: 160px;
+  }
+}
+
+/* Mobile accordion container stays fixed */
+@media (max-width: 1023px) {
+  .job-filters-container {
+    position: static !important;
+  }
+
+  /* Accordion body scrolls internally */
+  /* #accordion-content {
+    max-height: 300px; 
+    overflow-y: auto;
+  } */
+}
+/* 1024px breakpoint - Desktop layout starts */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .job-filters-container {
+    max-width: 340px;
+    width: 340px;
+    flex-shrink: 0;
+  }
+
+  .job-listings-container {
+    flex: 1;
+    /* margin-left: 2rem; */
+  }
+
+  .job-filters-form {
+    padding: 1.5rem;
+    position: sticky;
+    top: 1.5rem;
+  }
+
+  .job-card {
+    padding: 2rem;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .job-illustration {
+    max-width: 180px;
+    margin-left: 0;
+  }
+}
+
+/* 1280px breakpoint */
+@media (min-width: 1280px) {
+  .job-filters-container {
+    max-width: 340px;
+    width: 340px;
+  }
+
+  .job-filters-form {
+    padding: 1.5rem;
+  }
+
+  .job-card {
+    padding: 2rem;
+  }
+
+  .job-illustration {
+    max-width: 180px;
+  }
+}
+
+/* 1536px breakpoint */
+@media (min-width: 1536px) {
+  .job-filters-container {
+    max-width: 388px;
+    width: 388px;
+  }
+
+  .job-filters-form {
+    padding: 1.5rem;
+  }
+
+  .job-card {
+    padding: 2rem;
+  }
+
+  .job-illustration {
+    max-width: 180px;
+  }
+}
+
+/* 1920px breakpoint */
+@media (min-width: 1920px) {
+  .job-filters-container {
+    max-width: 388px;
+    width: 388px;
+  }
+
+  .job-filters-form {
+    padding: 1.5rem;
+  }
+
+  .job-card {
+    padding: 2rem;
+  }
+
+  .job-illustration {
+    max-width: 180px;
+  }
+}
+
+/* Custom scrollbar for filter sidebar */
+.job-filters-form::-webkit-scrollbar {
+  width: 6px;
+}
+
+.job-filters-form::-webkit-scrollbar-track {
+  background: #2a2a2a;
+  border-radius: 3px;
+}
+
+.job-filters-form::-webkit-scrollbar-thumb {
+  background: #666;
+  border-radius: 3px;
+}
+
+.job-filters-form::-webkit-scrollbar-thumb:hover {
+  background: #888;
+}
+
+/* Filter checkbox styling */
+.job-filters-form input[type="checkbox"] {
+  accent-color: #dc2626;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid #666;
+  background-color: #2a2a2a;
+}
+
+/* Search input styling */
+.job-filters-form input[type="text"] {
+  background-color: #e721251a;
+  border: none;
+  color: white;
+  border-radius: 9999px;
+  padding: 0.75rem 1rem;
+  font-size: 17px;
+  line-height: 28px;
+}
+
+.job-filters-form input[type="text"]::placeholder {
+  color: #E9E9E9 !important;
+  font-weight: 400;
+  line-height: 28px;
+}
+
+.job-filters-form input[type="text"]:focus {
+  outline: none;
+  border-color: #dc2626;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.2);
+}
+
+/* Button styling */
+
+.job-filters-form button#reset-filters-btn {
+  background-color: transparent;
+  color: white;
+
+  border-radius: 50px;
+  padding: 0.75rem 1rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+/* Job card styling */
+.job_listing {
+  /* background-color: #1e1e1e; */
+  /* border-radius: 0.75rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s, box-shadow 0.2s; */
+}
+
+.job_listing:hover {
+  /* transform: translateY(-2px); */
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+/* Job tags styling */
+.job-tags span {
+  color: #dc2626;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* Read more link styling */
+.job-read-more {
+  color: #dc2626;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.job-read-more:hover {
+  color: #b91c1c;
+  text-decoration: underline;
+}
+
+/* Create organization button */
+.create-org-btn {
+  background-color: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 9999px;
+  padding: 1rem 2rem;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: background-color 0.2s;
+  cursor: pointer;
+}
+
+.create-org-btn:hover {
+  background-color: #b91c1c;
+}
+
+/* Responsive container */
+.job-listing-page-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+@media (min-width: 640px) {
+  .job-listing-page-container {
+    padding: 0 1.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .job-listing-page-container {
+    padding: 0 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .job-listing-page-container {
+    padding: 0 3rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .job-listing-page-container {
+    padding: 0 1rem;
+  }
+}
+
+@media (min-width: 1536px) {
+  .job-listing-page-container {
+    padding: 0 1rem;
+  }
+}
+
+/* Dark theme background */
+.job-listing-page {
+  min-height: 100vh;
+  color: white;
+}
+
+/* Filter section divider */
+.filter-section-divider {
+  border-top: 1px solid #374151;
+  padding-top: 1rem;
+  margin-top: 1rem;
+}
+
+/* Filter section headers */
+.filter-section-header {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 0.5rem;
+}
+
+/* Filter options container */
+.filter-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Filter option labels */
+.filter-option-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: white;
+  cursor: pointer;
+}
+
+/* Responsive spacing */
+@media (min-width: 640px) {
+  .filter-option-label {
+    font-size: 0.875rem;
+    gap: 0.75rem;
+  }
+
+  .filter-options {
+    gap: 0.75rem;
+  }
+}
+
+/* Mobile-first approach for filters */
+@media (max-width: 1023px) {
+  .job-filters-container {
+    order: 2;
+    /* margin-top: 2rem; */
+  }
+
+  .job-listings-container {
+    order: 1;
+  }
+}
+
+/* Desktop layout */
+@media (min-width: 1024px) {
+  .job-filters-container {
+    order: 1;
+    margin-top: 0;
+  }
+
+  .job-listings-container {
+    order: 2;
+  }
+}
+
+@media (min-width: 1792px) {
+  #static-filter-content {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}

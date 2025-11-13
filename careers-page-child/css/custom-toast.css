@@ -1,0 +1,89 @@
+.custom-toast {
+    position: fixed !important;
+    top: 30px !important;
+    right: 11px !important;
+    background: #121212 !important;
+    color: #fff !important;
+    padding: 14px !important;
+    border-radius: 6px !important;
+    font-size: 15px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3) !important;
+    z-index: 999999 !important;
+    min-width: 300px !important;
+    overflow: hidden !important;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.custom-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+.custom-toast.hide {
+    opacity: 0;
+    transform: translateY(-20px);
+}
+
+.toast-icon {
+    /* background: #28a745; */
+    color: #fff;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+.toast-icon svg {
+  width: 100%;
+    height: 100%;
+  fill: #07bc0c; /* Force fill color */
+}
+
+.toast-msg { 
+    flex: 1; 
+    font-size: 16px;
+    max-width: 240px;
+}
+.toast-close svg {
+    cursor: pointer;
+    width: 14px;
+    height: 16px;
+    fill: #bbb;
+    margin-top: -33px;
+    margin-right: -8px;
+}
+.toast-close:hover svg {
+    fill: #fff;
+}
+
+.toast-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height:4px;
+    background: #28a745;
+    width: 0;
+    
+  animation-duration: 8000ms !important;  /* 8 seconds */
+
+
+}
+.toast-inner{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.toast-progress-wrapper{
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: rgba(7, 188, 12, 0.2);
+}

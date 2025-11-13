@@ -1,0 +1,687 @@
+/**
+ * Website Custom Stylesheet
+ *
+ * This file contains all the custom CSS styles for the project.
+ * It covers animations, banners, trusted sections, sliders, 
+ * service tabs, technology tabs, checkboxes, forms, and buttons.
+ *
+ * Key Features:
+ * - Banner section animations (title, description, button)
+ * - Trusted section with gradient background + image transitions
+ * - FAQ, Vision Slider, and Service/Technology tab styles
+ * - Custom checkbox and scrollbar styles
+ * - Button styling with responsive padding
+ * - Font families: Denton Test, Lato
+ *
+ * @package careers_page
+ * @version 1.0.0
+ */
+
+
+/* ========= banner css =========== */
+
+@media screen and (max-width: 600px) {
+    #wpadminbar {
+        position: fixed !important;
+    }
+}
+
+body {
+  background-color: #000;
+}
+.banner .title {
+  transform: translateX(40%);
+  opacity: 0;
+  transition: all 1s ease-in-out;
+}
+
+.banner.active .title {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.banner .description {
+  transform: translateX(60%);
+  opacity: 0;
+  transition: all 1s ease-in-out;
+  transition-delay: 0.25s;
+}
+
+.banner.active .description {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.banner .button {
+  transform: translateY(50px);
+  opacity: 0;
+  transition: all 1s ease-in-out;
+  transition-delay: 0.25s;
+}
+
+.banner.active .button {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.animate-1 {
+  animation: zoom-blur 2s linear infinite;
+}
+
+.animate-3 {
+  animation: zoom-blur 2s linear infinite;
+  animation-delay: 1s;
+}
+
+.animate-2 {
+  animation: blur 2s linear infinite;
+}
+
+@keyframes zoom-blur {
+  0% {
+    transform: scale(1);
+    filter: blur(0);
+  }
+  20% {
+    transform: scale(1);
+    filter: blur(0);
+  }
+  40% {
+    transform: scale(0.75);
+    filter: blur(2px);
+  }
+  60% {
+    transform: scale(0.75);
+    filter: blur(2px);
+  }
+  80% {
+    transform: scale(1);
+    filter: blur(0);
+  }
+  100% {
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes blur {
+  0% {
+    filter: blur(2px);
+  }
+  20% {
+    filter: blur(2px);
+  }
+  40% {
+    filter: blur(0px);
+  }
+  60% {
+    filter: blur(0px);
+  }
+  80% {
+    filter: blur(2px);
+  }
+  100% {
+    filter: blur(2px);
+  }
+}
+
+.trusted-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transition: all 1s ease-in-out;
+  background-image: radial-gradient(
+    60.46% 50% at 50% 50%,
+    #f23e41 0%,
+    #000000 100%
+  );
+  opacity: 0;
+  transition: all 1s ease-in-out;
+  z-index: -1;
+}
+
+.trusted-section.active::before {
+  opacity: 1;
+}
+
+.trusted-section:not(.active) .icon-box img {
+  top: 50% !important;
+  left: 50% !important;
+  right: 50% !important;
+  bottom: 50% !important;
+  transform: scale(5) translate(-50%, -50%);
+  opacity: 1;
+}
+
+.trusted-section.active .icon-box img {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.trusted-section .icon-box img {
+  transition: all 2s ease-in-out;
+}
+
+.trusted-section.active h2 {
+  opacity: 1;
+}
+
+.trusted-section h2 {
+  transition: all 1s ease-in-out;
+  opacity: 0;
+}
+
+/* we provide section */
+
+.border-gradient {
+  background-image: linear-gradient(180deg, #e72125 0%, #54a3da 100%);
+}
+
+.scroll-content {
+  overflow-y: scroll; /* Keep scrolling enabled */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Internet Explorer 10+ */
+}
+
+.scroll-content::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, and Edge */
+}
+
+.gradient-heading {
+  background: linear-gradient(180deg, #e72125 6.63%, #8e1d1d 81.58%);
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* faq */
+
+.faq-wrapper.is-active {
+  padding: 1px;
+  background: linear-gradient(180deg, #54a3da 0%, #e72125 100%);
+  border: none;
+  border-radius: 12px;
+}
+
+.faq-border-wrapper.active .faq-item {
+  background-color: #2b2b2b;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+/* vision slider */
+
+/* Default slick slide behavior */
+.vision-slider .slick-slide {
+  transform: scale(0.85);
+  opacity: 0.5;
+  transition: transform 0.4s ease, opacity 0.3s ease;
+  z-index: 1;
+}
+
+/* Highlight the center slide */
+.vision-slider .slick-center {
+  transform: scale(1);
+  opacity: 1;
+  margin: 0 auto;
+  z-index: 3;
+}
+
+/* Border wrapper (slide-wrap) with gradient */
+.vision-slider .slide-wrap {
+  padding: 5px;
+  border-radius: 10px;
+  background: transparent;
+  transition: background 0.3s ease;
+}
+
+/* Apply gradient border to the center */
+.vision-slider .slick-center {
+  background: linear-gradient(180deg, #da2124 0%, #8e1d1d 100%);
+}
+
+/* Inner slide box */
+.vision-slider .slide {
+  border-radius: 8px;
+  overflow: hidden;
+  width: 100%;
+  display: flex;
+}
+
+/* Slide content (title + arrow) */
+.slide-content {
+  position: absolute;
+  z-index: 2;
+  bottom: 24px;
+  left: 24px;
+  right: 24px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+/* Show content only on center slide */
+.vision-slider .slick-center .slide-content {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.slick-dots li button:before {
+  background: #d9d9d9;
+  height: 12px;
+  width: 12px;
+  content: "";
+  border-radius: 100%;
+  opacity: 1;
+}
+
+.slick-dots li.slick-active button:before {
+  background: linear-gradient(
+    115.51deg,
+    #e72125 32.11%,
+    #8e1d1d 116.15%
+  ) !important;
+  height: 12px;
+  width: 12px;
+  content: "";
+  border-radius: 100%;
+  opacity: 1;
+}
+
+.vision-slider .slick-dots {
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.vision-slider .slick-dots li {
+  padding: 0;
+  margin: 0;
+  height: 0;
+  width: 0;
+}
+
+.vision-slider .slick-dots li button {
+  padding: 0;
+}
+
+.vision-slider .slick-track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vector-path path {
+  stroke-dasharray: 3000; /* overwritten dynamically */
+  stroke-dashoffset: 3000;
+  transition: stroke-dashoffset 0.1s ease-out;
+}
+
+.vector-path path {
+  fill: none;
+  stroke: #54a3da;
+  stroke-width: 3;
+}
+
+/* Service tab */
+
+.service-tab-button:hover span {
+  color: #000;
+}
+
+.service-tab-button:hover .item {
+  background: linear-gradient(115.51deg, #e72125 32.11%, #8e1d1d 116.15%);
+}
+
+/* Technology Tab */
+
+.tech-btn:hover {
+  background: linear-gradient(180deg, #e72125 6.63%, #8e1d1d 81.58%);
+  color: transparent;
+  background-clip: text;
+}
+
+/* Hide all tab contents by default */
+.tech-tab-content {
+  display: none;
+}
+
+/* Show active tab */
+.tech-tab-content.active {
+  display: grid; /* or flex/block depending on layout */
+}
+
+/* Active button background + gradient text */
+.tech-btn.active {
+  background-color: #ffffff29;
+  color: transparent;
+  background-image: linear-gradient(180deg, #e72125 6.63%, #8e1d1d 81.58%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Process box border */
+
+.process {
+  position: relative;
+  z-index: 0;
+}
+
+.process::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.process-wrap:nth-child(1) .process::before {
+  background: linear-gradient(-180deg, #54a3da -35.96%, #e72125 101.1%);
+  padding: 1px 0 1px 1px;
+  border-radius: 20px 0 0 20px;
+}
+.process-wrap:nth-child(2) .process::before {
+  background: linear-gradient(90deg, #54a3da -35.96%, #e72125 101.1%);
+  padding: 1px 1px 1px 0;
+  border-radius: 0 20px 20px 0;
+}
+.process-wrap:nth-child(3) .process::before {
+  background: linear-gradient(-180deg, #54a3da -35.96%, #e72125 101.1%);
+  padding: 1px 0 1px 1px;
+  border-radius: 20px 0 0 20px;
+}
+.process-wrap:nth-child(4) .process::before {
+  background: linear-gradient(90deg, #54a3da -35.96%, #e72125 101.1%);
+  padding: 1px 1px 1px 0;
+  border-radius: 0 20px 20px 0;
+}
+.process-wrap:nth-child(5) .process::before {
+  background: linear-gradient(-180deg, #54a3da -35.96%, #e72125 101.1%);
+  padding: 1px 0 1px 1px;
+  border-radius: 20px 0 0 20px;
+}
+.font-denton {
+  font-family: "Denton Test";
+}
+.font-lato {
+  font-family: "Lato", sans-serif;
+}
+
+#wpforms-122-field_53-container {
+  display: none;
+}
+
+/* ===== Custom Checkbox Styles ===== */
+.custom-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid #afafaf;
+  border-radius: 2px;
+  background-color: transparent;
+  cursor: pointer;
+  display: inline-block;
+  vertical-align: middle;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+/* On hover */
+.custom-checkbox:hover {
+  border-color: #ffffff;
+}
+
+/* Checked state */
+.custom-checkbox:checked {
+  background-color: transparent;
+  border-color: #ffffff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 11 10' fill='none'%3E%3Cpath d='M1.06628 4.56696C0.864381 4.56752 0.666764 4.62524 0.496295 4.73343C0.325826 4.84163 0.189473 4.99587 0.103009 5.17833C0.0165461 5.36078 -0.0164933 5.56399 0.00771346 5.76443C0.0319202 5.96488 0.112384 6.15438 0.239796 6.31101L2.95591 9.63824C3.05276 9.7585 3.17689 9.8539 3.31801 9.91654C3.45913 9.97918 3.61316 10.0072 3.76731 9.99841C4.09699 9.9807 4.39463 9.80434 4.58439 9.51437L10.2265 0.427829C10.2274 0.426311 10.2284 0.424811 10.2293 0.42333C10.2823 0.342047 10.2651 0.180965 10.1558 0.0797712C10.1258 0.0519822 10.0904 0.0306325 10.0519 0.017037C10.0133 0.00344142 9.97232 -0.00211217 9.93152 0.000718356C9.89071 0.00354888 9.85091 0.0147036 9.81458 0.0334954C9.77824 0.0522872 9.74614 0.0783182 9.72025 0.109985C9.71822 0.112475 9.71614 0.114927 9.71399 0.117342L4.02389 6.54631C4.00224 6.57077 3.97594 6.59069 3.94653 6.60491C3.91711 6.61912 3.88517 6.62735 3.85255 6.62912C3.81992 6.63088 3.78728 6.62614 3.7565 6.61518C3.72572 6.60423 3.69743 6.58726 3.67327 6.56527L1.78483 4.84678C1.5887 4.66699 1.33235 4.56716 1.06628 4.56696Z' fill='white'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 10px 10px;
+}
+
+.custom-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background-color: #000;
+  border-radius: 10px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background-color: #1a1a1a;
+}
+
+/* Autofill for search Bar */
+input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
+  -webkit-text-fill-color: white !important;
+  caret-color: white !important;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
+}
+
+#search_keywords:-webkit-autofill {
+  -webkit-text-fill-color: #ffffff !important;
+}
+#search_keywords:focus {
+  outline: none !important;
+  border: none !important;
+}
+#wpforms-122-field_53-container {
+  display: none !important ;
+}
+
+.copy-right {
+  border-top: 1px solid;
+  border-image: linear-gradient(
+    90deg,
+    rgba(217, 217, 217, 0),
+    rgba(217, 217, 217, 0.8) 10%,
+    #d9d9d9 50%,
+    rgba(217, 217, 217, 0.8) 90%,
+    rgba(217, 217, 217, 0)
+  );
+  border-image-slice: 1;
+  border-image-width: 1;
+}
+
+@media (min-width: 1280px) {
+  .btn-primary {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+}
+@media (min-width: 1024px) {
+  .btn-primary {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+}
+@media (min-width: 768px) {
+  .btn-primary {
+    padding-top: 15px;
+    padding-bottom: 15px;
+  }
+}
+@media (min-width: 640px) {
+  .btn-primary {
+    padding-top: 15px;
+    padding-bottom: 15px;
+  }
+}
+.btn-primary,
+.group:hover .btn-primary {
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  --tw-bg-opacity: 1;
+  background-color: rgb(35 35 35 / var(--tw-bg-opacity, 1));
+  padding: 15px 40px;
+  text-align: center;
+  font-family: Denton Test;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  --tw-text-opacity: 1;
+}
+.btn-primary,
+.btn-primary-outline {
+  border-radius: 50px;
+}
+
+/* Preload hidden content */
+.preload-hidden #page,
+.preload-hidden main,
+.preload-hidden .site {
+  display: none;
+}
+
+/* for al button  */
+.btn-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    --tw-bg-opacity: 1;
+    background-color: rgb(35 35 35/var(--tw-bg-opacity,1));
+    padding: 15px 40px;
+    text-align: center;
+    font-family: Denton Test;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 24px;
+    --tw-text-opacity: 1
+}
+
+.btn-primary,.group:hover .btn-primary {
+    color: rgb(255 255 255/var(--tw-text-opacity,1))
+}
+
+.group:hover .btn-primary {
+    background-image: linear-gradient(to right,var(--tw-gradient-stops));
+    --tw-gradient-from: #E72125 var(--tw-gradient-from-position);
+    --tw-gradient-to: rgb(231 33 37/0) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-from),var(--tw-gradient-to);
+    --tw-gradient-to: #8E1D1D var(--tw-gradient-to-position);
+    --tw-text-opacity: 1
+}
+
+.group:disabled .btn-primary:hover {
+    background-image: none
+}
+.btn-primary-outline {
+    background-image: linear-gradient(to right,var(--tw-gradient-stops));
+    --tw-gradient-from: #E72125 var(--tw-gradient-from-position);
+    --tw-gradient-to: rgb(231 33 37/0) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-from),var(--tw-gradient-to);
+    --tw-gradient-to: #8E1D1D var(--tw-gradient-to-position);
+    padding: 1px;
+    line-height: 100%
+}
+
+.btn-primary,.btn-primary-outline {
+    border-radius: 50px;
+    transition-property: all;
+    transition-timing-function: cubic-bezier(.4,0,.2,1);
+    transition-duration: .3s
+}
+@media (max-width: 425px) {
+    .btn-primary {
+        padding-top:15x;
+        padding-bottom: 15px;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+}
+@media (min-width:576px) {
+    .btn-primary {
+        padding-top:15px;
+        padding-bottom: 15px
+    }
+}
+
+@media (min-width: 640px) {
+    .btn-primary {
+        padding-top:20px;
+        padding-bottom: 20px
+    }
+}
+
+@media (min-width: 768px) {
+    .btn-primary {
+        padding-top:20px;
+        padding-bottom: 20px
+    }
+}
+
+@media (min-width: 1024px) {
+    .btn-primary {
+        padding-top:20px;
+        padding-bottom: 20px
+    }
+}
+
+@media (min-width: 1280px) {
+    .btn-primary {
+        padding-top:20px;
+        padding-bottom: 20px
+    }
+}
+
+@media (min-width: 1536px) {
+    .btn-primary {
+        padding-top:20px;
+        padding-bottom: 20px
+    }
+}
+
+
+.safari-blur {
+  background:#54a3da;
+  -webkit-filter:blur(250px) !important;
+  filter:blur(250px);
+  will-change:filter;
+}
+
+/* header */
+@media (max-width: 600px){
+  .default-img{
+    max-width: 200px !important;
+    width: 100% !important;
+  }
+}
+.admin-bar .header,
+.admin-bar .test-menu{
+    top: 32px !important;
+}
